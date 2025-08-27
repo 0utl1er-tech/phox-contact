@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package contact.v1;
+
+option go_package = "github.com/0utl1er-tech/phox-contact/gen/pb/contact/v1;contactv1";
+
+message CreateContactRequest {
+  string customer_id = 1;
+  string staff_id = 2;
+  string phone = 3;
+  string mail = 4;
+  string fax = 5;
+}
+
+message CreateContactResponse {
+  string customer_id = 1;
+}
+
+message UpdateContactRequest {
+  string id = 1;
+  optional string staff_id = 2;
+  optional string phone = 3;
+  optional string mail = 4;
+  optional string fax = 5;
+}
+
+message UpdateContactResponse {
+  string id = 1;
+}
+
+message DeleteContactRequest {
+  string id = 1;
+}
+
+message DeleteContactResponse {
+  string id = 1;
+}

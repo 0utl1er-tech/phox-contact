@@ -1,0 +1,28 @@
+Enum post {
+  leader
+  pic
+}
+
+Table Staff {
+  id uuid [pk]
+  customer_id uuid [not null]
+  post post [not null]
+  name varchar [not null]
+  sex varchar
+  created_at timestamptz [not null, default: `now()`]
+  indexes {
+    (customer_id, post) [unique]
+  }
+}
+
+Table Contact {
+  id uuid [pk]
+  customer_id uuid [not null]
+  staff_id uuid [unique, note:"これがnullの場合代表"]
+  phone varchar [not null]
+  mail varchar
+  fax varchar
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Ref: "Contact"."staff_id" - "Staff"."id"

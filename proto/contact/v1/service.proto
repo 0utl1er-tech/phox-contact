@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package contact.v1;
+
+import "contact/v1/contact.proto";
+import "contact/v1/staff.proto";
+
+option go_package = "github.com/0utl1er-tech/phox-contact/gen/pb/contact/v1;contactv1";
+
+service ContactService {
+  rpc CreateContact(CreateContactRequest) returns (CreateContactResponse);
+  rpc UpdateContact(UpdateContactRequest) returns (UpdateContactResponse);
+  rpc DeleteContact(DeleteContactRequest) returns (DeleteContactResponse);
+
+  rpc CreateStaff(CreateStaffRequest) returns (CreateStaffResponse);
+}
